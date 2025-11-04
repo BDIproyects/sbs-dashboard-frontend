@@ -1,0 +1,543 @@
+/* --- Contenedor Principal --- */
+.dashboardPage {
+  background-color: #f4f7fa; /* Un fondo gris/azul muy claro */
+  min-height: 100vh;
+}
+
+/* --- Header Superior --- */
+.header {
+  background-color: #1a237e; /* Azul oscuro, inspirado en tu imagen */
+  color: white;
+  padding: 1.25rem 2rem;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.headerIcon {
+  width: 40px;
+  height: 40px;
+  margin-right: 1rem;
+  opacity: 0.8;
+}
+
+.headerTitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* --- Contenedor del Dashboard (Filtros + Tabla) --- */
+.dashboardContainer {
+  max-width: 80rem; /* 1280px */
+  margin: 2rem auto;
+  padding: 0 1rem;
+  opacity: 0;
+  animation: fadeIn 600ms ease-out 200ms forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Tarjeta de Filtros --- */
+.filterCard {
+  background-color: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e5e7eb;
+  margin-bottom: 2rem;
+}
+
+.filterHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+}
+
+.filterTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #111827;
+  display: flex;
+  align-items: center;
+}
+
+.filterGrid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 1.25rem;
+  align-items: flex-end;
+}
+
+/* Responsive para filtros */
+@media (min-width: 768px) {
+  .filterGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.filterGroup2Col {
+  grid-column: span 1;
+}
+@media (min-width: 768px) {
+  .filterGroup2Col {
+    grid-column: span 2;
+  }
+}
+
+.filterLabel {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 0.5rem;
+}
+
+/* --- Acordeón de Tasas --- */
+.accordionTitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+}
+
+.accordion {
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e5e7eb;
+  overflow: hidden; /* Para los bordes redondeados */
+}
+
+.accordionItem {
+  border-bottom: 1px solid #e5e7eb;
+}
+.accordionItem:last-child {
+  border-bottom: none;
+}
+
+.accordionTrigger {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 1.25rem 1.5rem;
+  background-color: white;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.2s ease;
+}
+.accordionTrigger:hover {
+  background-color: #f9fafb; /* Gris muy claro */
+}
+
+.accordionTriggerTitle {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1f2937;
+  display: flex;
+  align-items: center;
+}
+.accordionTriggerIcon {
+  color: #0052cc; /* Punto azul */
+  margin-right: 0.75rem;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.accordionChevron {
+  transition: transform 0.3s ease;
+  color: #6b7280;
+}
+.accordionTrigger.active .accordionChevron {
+  transform: rotate(180deg);
+}
+
+/* Contenido del Acordeón (la tabla) */
+.accordionContent {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  background-color: #fdfdfd; /* Fondo ligeramente distinto */
+}
+.accordionContent.open {
+  max-height: 1500px; /* Suficientemente grande */
+  transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tableWrapper {
+  padding: 0.5rem 1.5rem 1.5rem 1.5rem;
+  overflow-x: auto; /* Permite scroll horizontal SÓLO en la tabla */
+}
+
+.innerTable {
+  width: 100%;
+  min-width: 1200px; /* Fuerza el scroll si es necesario */
+  border-collapse: collapse;
+}
+
+.innerTable th {
+  padding: 0.75rem 1rem;
+  text-align: right;
+  font-size: 0.75rem; /* Más pequeño */
+  font-weight: 600;
+  color: #4b5563;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background-color: #f9fafb;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.innerTable th:first-child {
+  text-align: left;
+  position: sticky; /* Sticky la primera columna */
+  left: 0;
+  background-color: #f9fafb;
+  min-width: 180px;
+}
+
+.innerTable td {
+  padding: 0.85rem 1rem;
+  text-align: right;
+  font-size: 0.9rem;
+  color: #374151;
+  border-bottom: 1px solid #f3f4f6;
+  font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+}
+
+.innerTable tr:last-child td {
+  border-bottom: none;
+}
+
+.innerTable tr:hover td {
+  background-color: #f5f8ff; /* Tinte azul al hacer hover */
+}
+
+.innerTable td:first-child {
+  text-align: left;
+  font-weight: 500;
+  color: #111827;
+  position: sticky; /* Sticky la primera columna */
+  left: 0;
+  background-color: white; /* Debe tener fondo blanco para tapar */
+  font-family: 'Inter', sans-serif;
+}
+
+.innerTable tr:hover td:first-child {
+  background-color: #f5f8ff;
+}
+
+/* --- Loader Overlay --- */
+.loaderOverlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  opacity: 0;
+  animation: loaderFadeIn 0.3s forwards;
+}
+
+@keyframes loaderFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.loaderBox {
+  display: flex;
+  align-items: center;
+  background-color: white;
+  padding: 1.5rem 2rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+}
+
+.loaderText {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #1f2937;
+  margin-left: 1.25rem;
+}
+
+/* --- NUEVOS ESTILOS PARA LAS TARJETAS DE STATS --- */
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+/* En pantallas medianas y grandes, 3 columnas */
+@media (min-width: 768px) {
+  .statsGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.statCard {
+  background-color: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  /* Animación de entrada para cada tarjeta */
+  opacity: 0;
+  animation: fadeIn 600ms ease-out forwards;
+}
+
+/* Tiempos de animación escalonados */
+.statCard:nth-child(1) { animation-delay: 200ms; }
+.statCard:nth-child(2) { animation-delay: 300ms; }
+.statCard:nth-child(3) { animation-delay: 400ms; }
+
+.statIcon {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 1rem;
+}
+
+/* Colores inspirados en tu imagen */
+.statIcon.green {
+  background-color: #e0f8f0;
+  color: #008a4f;
+}
+.statIcon.blue {
+  background-color: #e6f0ff;
+  color: #0052cc;
+}
+.statIcon.purple {
+  background-color: #f3e8ff;
+  color: #5a189a;
+}
+
+.statContent {
+  overflow: hidden; /* Evita que el texto se desborde */
+}
+
+.statValue {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.2;
+}
+
+.statLabel {
+  font-size: 0.9rem;
+  color: #6b7280;
+  white-space: nowrap; /* Evita que el texto se rompa */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Inspirado en tu imagen */
+.monedaTabsContainer {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  /* Animación de entrada */
+  opacity: 0;
+  animation: fadeIn 600ms ease-out 400ms forwards;
+}
+
+.monedaTab {
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.25s ease-out;
+  display: flex;
+  align-items: center;
+}
+
+/* Estilo Inactivo */
+.monedaTab:not(.active) {
+  background-color: #f3f4f6; /* Gris inactivo */
+  color: #4b5563;
+}
+
+.monedaTab:not(.active):hover {
+  background-color: #e5e7eb; /* Gris más oscuro al hover */
+}
+
+/* Estilo Activo */
+.monedaTab.active {
+  background-color: white;
+  color: #1f2937;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0,0,0,0.05);
+  border-color: #e5e7eb;
+}
+
+/* --- MODIFICACIONES PARA FILTER CARD --- */
+/* Lo hacemos un flexbox en lugar de grid */
+.filterCardContent {
+  display: flex;
+  flex-direction: column; /* Apilado en móvil */
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+@media (min-width: 1024px) { /* Pasa a fila en pantallas grandes */
+  .filterCardContent {
+    flex-direction: row; 
+  }
+}
+
+.filterGroupButtons {
+  display: flex;
+  justify-content: flex-end; 
+  gap: 0.75rem;
+  width: 100%; /* Ocupa todo el ancho en móvil */
+}
+@media (min-width: 1024px) {
+  .filterGroupButtons {
+    width: auto; /* Ancho automático en desktop */
+  }
+}
+
+/* Estilo para el input de fecha (para que parezca el de la imagen) */
+.dateInputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 260px; /* Ancho fijo */
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background-color: white;
+  padding: 0.65rem 1rem;
+  transition: all 0.2s;
+}
+.dateInputWrapper:hover {
+  border-color: #9ca3af;
+}
+
+.dateInputWrapper svg {
+  color: #4b5563;
+  margin-right: 0.75rem;
+}
+
+.dateInput {
+  border: none;
+  outline: none;
+  background: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #1f2937;
+  width: 100%;
+}
+/* Oculta el icono de calendario nativo */
+.dateInput::-webkit-calendar-picker-indicator {
+  display: none;
+  -webkit-appearance: none;
+}
+
+/* Estilos para los botones de acción */
+.actionButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.65rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.actionButton.primary {
+  background-color: #2563eb; /* Azul */
+  color: white;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+}
+.actionButton.primary:hover {
+  background-color: #1d4ed8;
+}
+
+.actionButton.secondary {
+  background-color: white;
+  color: #374151;
+  border-color: #d1d5db;
+}
+.actionButton.secondary:hover {
+  background-color: #f9fafb;
+  border-color: #9ca3af;
+}
+.actionButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background-color: #e5e7eb;
+  border-color: #d1d5db;
+}
+/* --- NUEVO: ESTILOS PARA LA NOTA IMPORTANTE --- */
+/* Inspirado en tu imagen */
+.infoBox {
+  display: flex;
+  flex-direction: row; /* Icono y texto en fila */
+  align-items: flex-start; /* Alinear al inicio del texto */
+  background-color: #f0f7ff; /* Fondo azul muy claro */
+  border: 1px solid #bce0ff; /* Borde azul claro */
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-top: 2rem; /* Espacio después del acordeón */
+  box-shadow: 0 4px 16px rgba(0, 110, 255, 0.05);
+  
+  /* Animación de entrada (aparece al final) */
+  opacity: 0;
+  animation: fadeIn 600ms ease-out 800ms forwards;
+}
+
+.infoIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px; /* Ancho fijo */
+  height: 40px;
+  background-color: #2563eb; /* Azul primario */
+  color: white;
+  border-radius: 8px; /* Cuadrado redondeado */
+  margin-right: 1.25rem;
+  flex-shrink: 0; /* Evita que el icono se encoja */
+}
+
+.infoContent {
+  flex: 1; /* Ocupa el resto del espacio */
+}
+
+.infoTitle {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 0.25rem;
+  margin-top: 0; /* Asegurar que no haya margen superior */
+}
+
+.infoText {
+  font-size: 0.9rem;
+  color: #4b5563; /* Gris oscuro para el texto */
+  line-height: 1.6; /* Interlineado más legible */
+}
